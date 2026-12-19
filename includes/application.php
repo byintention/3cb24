@@ -182,11 +182,3 @@ if ( $service_record_id > 0 ) {
 	}
 	echo '<p><a href="/service-record/' . esc_attr( $service_record_post->post_name ) . '" class="button button-secondary">View Service Record</a></p>';
 }
-
-if ( 'archived' === $applicant_status ) {
-	// Kept as a harmless, idempotent fallback - promotion is now reliably triggered as a real
-	// event from both directions (see tcbp_public_sr_promote_to_marine(), service-record.php,
-	// in the tcb-roster plugin) rather than relying solely on this page being viewed.
-	tcbp_public_sr_promote_to_marine( $applicant_id, $service_record_id );
-	return;
-}
